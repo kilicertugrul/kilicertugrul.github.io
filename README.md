@@ -34,7 +34,7 @@ Photography is stored locally with this site. The owner supplied the portraits, 
 
 ## Content basis
 
-Professional information follows the supplied résumé. The $35M figure refers to annual production portfolio scope. The 15-person figure describes merchandisers across two client groups. Historic brand experience is attributed to the DENIMVILLAGE role.
+Professional information follows the supplied résumé and the owner's clarification that the $35M annual production portfolio, 1M+ annual units and 15 merchandisers describe the brands and teams currently under his management. The 15-person team spans two client groups. The metrics labels and shared note make the current scope explicit in English and Turkish; U.S. and European market experience is separately identified as career-wide experience. Historic brand experience is attributed to the DENIMVILLAGE role.
 
 ## Interaction and accessibility
 

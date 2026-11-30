@@ -590,6 +590,7 @@ details[open] > summary .plus::after { transform: rotate(0); }
 .metric { gap: 7px; }
 .metric strong { font-size: 2.7rem; }
 .metric-markets strong { font-size: 2.3rem; }
+.metrics-note { margin-top: -8px; padding-bottom: 20px; color: var(--muted); font-size: .875rem; line-height: 1.6; }
 
 .brand-strip { padding-block: 34px 27px; background: #fff; border-bottom: 1px solid var(--line); overflow: hidden; }
 .brand-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -719,6 +720,7 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .metrics-grid { padding-block: 0; }
   .metric { min-height: 130px; padding-top: 22px; padding-bottom: 22px; }
   .metric strong { font-size: 2.4rem; }
+  .metrics-note { margin-top: 0; padding-bottom: 18px; }
   .metric-markets strong { font-size: clamp(1.65rem,7.6vw,2.5rem); line-height: 1.45; }
   .brand-strip { padding-block: 27px 22px; }
   .brand-heading { align-items: start; gap: 14px; }
