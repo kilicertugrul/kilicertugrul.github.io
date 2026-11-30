@@ -8,8 +8,8 @@ A bilingual professional portfolio for international account management, trade, 
 
 - **index.html** — accessible page content, English/Turkish copy, metadata and structured data.
 - **styles.css** — responsive visual design, mobile layouts, reduced-motion support and print styling.
-- **script.js** — language preference, mobile navigation, keyboard-accessible expertise tabs, reliable page-top navigation, initial scroll positioning, active navigation and email copying.
-- **assets/** — supplied photographs, an edited portrait, a generated denim inspection visual, the original English CV and the EK favicon.
+- **script.js** — language preference, mobile navigation, nested accessible profile/expertise tabs, section deep links, an accessible brand marquee, reliable page-top navigation, initial scroll positioning, active navigation and email copying.
+- **assets/** — supplied photographs, an edited portrait, a generated denim inspection visual, 19 official brand logos, the original English CV and the EK favicon.
 - **ASSETS.md** — photograph and document provenance.
 - **robots.txt** and **sitemap.xml** — crawler discovery.
 - **.nojekyll** — serves the static site directly through GitHub Pages.
@@ -39,8 +39,13 @@ Professional information follows the supplied résumé. The $35M figure refers t
 ## Interaction and accessibility
 
 - Mobile menu: toggle, choose a section, or press Escape.
-- Expertise tabs: click a tab or use the arrow keys, Home and End.
-- The three “A Closer Look” panels are static figures with permanent captions. They do not open an image viewer.
+- The professional workspace has four views: Profile & expertise, Career, Education & skills, and Perspective. Each view uses the same section so the opening page remains compact.
+- Outer horizontal tabs use Left/Right, Home and End. The nested expertise tabs use Up/Down, Home and End.
+- Profile, career, credentials and perspective deep links open their matching panel before scrolling. Selecting an outer tab updates the fragment without moving the viewport.
+- The brand strip scrolls continuously. Hover pauses it; hovering or focusing a logo reveals its name. Selecting a logo pauses it until Resume is chosen. A separate Pause/Resume control is always available.
+- Keyboard logo browsing and reduced-motion mode use a stationary horizontally scrollable strip with no duplicate focus targets. Logo buttons support Left/Right, Home and End.
+- Logo source information is stored in assets/brands/sources.json and ASSETS.md.
+- The three “A Closer Look” panels live under Perspective and are static figures with permanent captions. They do not open an image viewer.
 - The header brand and footer home links return to the actual page top and clear the fragment while retaining language parameters.
 - New visits, reloads and restored pages with an empty fragment or #top start at the top; valid section links remain usable. Pending initial scroll adjustments stop after user interaction.
 - Earlier experience and additional certifications use native disclosure controls.
