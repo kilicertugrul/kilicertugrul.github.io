@@ -6,7 +6,8 @@
     "originalURL": "https://frame-store.com/",
     "provenance": "Authentic inline SVG from official brand website; original paths unchanged. Root dimensions normalized to viewBox; standalone black presentation.",
     "bytes": 1349,
-    "viewBox": "0 0 96 14"
+    "viewBox": "0 0 96 14",
+    "websiteURL": "https://frame-store.com/"
   },
   {
     "brand": "PAIGE",
@@ -16,7 +17,8 @@
     "discoveryURL": "https://dns.google/resolve?name=default._bimi.paige.com&type=TXT",
     "provenance": "Authentic official BIMI wordmark found through the brand domain’s published BIMI DNS record. Paths unchanged; black background rectangle removed and white paths set to black for standalone light-background display; viewBox tightened around the wordmark.",
     "bytes": 2983,
-    "viewBox": "32 108 296 144"
+    "viewBox": "32 108 296 144",
+    "websiteURL": "https://paige.com/"
   },
   {
     "brand": "Polo Ralph Lauren",
@@ -28,7 +30,8 @@
       585,
       179
     ],
-    "bytes": 20371
+    "bytes": 20371,
+    "websiteURL": "https://www.ralphlauren.com/"
   },
   {
     "brand": "RE/DONE",
@@ -37,7 +40,8 @@
     "originalURL": "https://shopredone.com/",
     "provenance": "Authentic inline SVG from official brand website; original paths unchanged. Root dimensions normalized to viewBox; standalone black presentation.",
     "bytes": 1921,
-    "viewBox": "0 0 360 75"
+    "viewBox": "0 0 360 75",
+    "websiteURL": "https://shopredone.com/"
   },
   {
     "brand": "Good American",
@@ -46,7 +50,8 @@
     "originalURL": "https://www.goodamerican.com/",
     "provenance": "Authentic inline SVG from official brand website; original paths unchanged. Root dimensions normalized to viewBox; standalone black presentation.",
     "bytes": 2803,
-    "viewBox": "0 0 364.17 27.12"
+    "viewBox": "0 0 364.17 27.12",
+    "websiteURL": "https://www.goodamerican.com/"
   },
   {
     "brand": "ANINE BING",
@@ -58,7 +63,8 @@
       300,
       35
     ],
-    "bytes": 4792
+    "bytes": 4792,
+    "websiteURL": "https://www.aninebing.com/"
   },
   {
     "brand": "Joe's Jeans",
@@ -70,7 +76,8 @@
       340,
       79
     ],
-    "bytes": 10601
+    "bytes": 10601,
+    "websiteURL": "https://www.joesjeans.com/"
   },
   {
     "brand": "Favorite Daughter",
@@ -79,7 +86,8 @@
     "originalURL": "https://shopfavoritedaughter.com/cdn/shop/t/278/assets/FavoriteDaughterLogo.svg?v=148599398362214990861794505529",
     "provenance": "Authentic official SVG with original paths; root dimensions normalized to viewBox.",
     "bytes": 6039,
-    "viewBox": "0 0 1024 164"
+    "viewBox": "0 0 1024 164",
+    "websiteURL": "https://shopfavoritedaughter.com/"
   },
   {
     "brand": "7 For All Mankind",
@@ -88,7 +96,8 @@
     "originalURL": "https://7forallmankind.com/",
     "provenance": "Authentic inline SVG from official brand website; original paths unchanged. Root dimensions normalized to viewBox; standalone black presentation.",
     "bytes": 7481,
-    "viewBox": "0 0 154 58"
+    "viewBox": "0 0 154 58",
+    "websiteURL": "https://7forallmankind.com/"
   },
   {
     "brand": "Jenni Kayne",
@@ -100,7 +109,8 @@
       384,
       108
     ],
-    "bytes": 4195
+    "bytes": 4195,
+    "websiteURL": "https://www.jennikayne.com/"
   },
   {
     "brand": "Quince",
@@ -110,7 +120,8 @@
     "inline": true,
     "authentic": true,
     "bytes": 2823,
-    "notes": "Official header logo; SVG sanitized for standalone rendering, shapes unchanged."
+    "notes": "Official header logo; SVG sanitized for standalone rendering, shapes unchanged.",
+    "websiteURL": "https://www.quince.com/"
   },
   {
     "brand": "Johnny Was",
@@ -119,7 +130,8 @@
     "originalURL": "https://www.johnnywas.com/on/demandware.static/Sites-johnnywas-Site/-/default/dw5d9e6455/images/logo-alt.svg",
     "authentic": true,
     "bytes": 5961,
-    "notes": "Official dark header logo variant; sanitized and intrinsic dimensions normalized, vector shapes unchanged."
+    "notes": "Official dark header logo variant; sanitized and intrinsic dimensions normalized, vector shapes unchanged.",
+    "websiteURL": "https://www.johnnywas.com/"
   },
   {
     "brand": "Lucchese",
@@ -128,7 +140,8 @@
     "originalURL": "https://www.lucchese.com/cdn/shop/files/logotype_lucchese-since1883-1.svg?v=1779910804&width=320",
     "authentic": true,
     "bytes": 7984,
-    "notes": "Official header logo; SVG sanitized for standalone rendering, shapes unchanged."
+    "notes": "Official header logo; SVG sanitized for standalone rendering, shapes unchanged.",
+    "websiteURL": "https://www.lucchese.com/"
   },
   {
     "brand": "Boot Barn",
@@ -137,7 +150,8 @@
     "originalURL": "https://www.bootbarn.com/on/demandware.static/Sites-bootbarn_us-Site/-/default/dw19503812/images/logo2x.png",
     "authentic": true,
     "bytes": 5476,
-    "notes": "Official header PNG, unchanged."
+    "notes": "Official header PNG, unchanged.",
+    "websiteURL": "https://www.bootbarn.com/"
   },
   {
     "brand": "Scotch & Soda",
@@ -146,7 +160,8 @@
     "originalURL": "https://www.scotchandsoda.com/cdn/shop/files/logo.svg?v=1682956039",
     "authentic": true,
     "bytes": 10074,
-    "notes": "Official header logo; SVG sanitized for standalone rendering, shapes unchanged."
+    "notes": "Official header logo; SVG sanitized for standalone rendering, shapes unchanged.",
+    "websiteURL": "https://www.scotchandsoda.com/"
   },
   {
     "brand": "GARDEUR",
@@ -155,7 +170,8 @@
     "originalURL": "https://gardeur.com/bundles/gardeur/logo/gardeur-logo.svg",
     "authentic": true,
     "bytes": 3397,
-    "notes": "Official header SVG; sanitized and intrinsic dimensions normalized, shapes unchanged."
+    "notes": "Official header SVG; sanitized and intrinsic dimensions normalized, shapes unchanged.",
+    "websiteURL": "https://gardeur.com/"
   },
   {
     "brand": "Lacoste",
@@ -164,7 +180,8 @@
     "originalURL": "https://www.lacoste.com.tr/images/logo-black.svg",
     "authentic": true,
     "bytes": 15455,
-    "notes": "Official header logo; SVG sanitized for standalone rendering, shapes unchanged."
+    "notes": "Official header logo; SVG sanitized for standalone rendering, shapes unchanged.",
+    "websiteURL": "https://www.lacoste.com/"
   },
   {
     "brand": "camel active",
@@ -173,7 +190,8 @@
     "originalURL": "https://bueltel.com/files/assets/img/logo-camelactive.svg",
     "authentic": true,
     "bytes": 6462,
-    "notes": "Official brand asset from Bültel, the camel active EMEA operator; SVG sanitized, vector shapes unchanged."
+    "notes": "Official brand asset from Bültel, the camel active EMEA operator; SVG sanitized, vector shapes unchanged.",
+    "websiteURL": "https://www.camelactive.com/en"
   },
   {
     "brand": "ARMEDANGELS",
@@ -182,6 +200,7 @@
     "originalURL": "https://www.armedangels.com/cdn/shop/files/logo-text.svg?v=1744873707&width=537",
     "authentic": true,
     "bytes": 2840,
-    "notes": "Official header logo; SVG sanitized for standalone rendering, shapes unchanged."
+    "notes": "Official header logo; SVG sanitized for standalone rendering, shapes unchanged.",
+    "websiteURL": "https://www.armedangels.com/"
   }
 ]

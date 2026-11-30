@@ -42,8 +42,9 @@ Professional information follows the supplied résumé. The $35M figure refers t
 - The professional workspace has four views: Profile & expertise, Career, Education & skills, and Perspective. Each view uses the same section so the opening page remains compact.
 - Outer horizontal tabs use Left/Right, Home and End. The nested expertise tabs use Up/Down, Home and End.
 - Profile, career, credentials and perspective deep links open their matching panel before scrolling. Selecting an outer tab updates the fragment without moving the viewport.
-- The brand strip scrolls continuously. Hover pauses it; hovering or focusing a logo reveals its name. Selecting a logo pauses it until Resume is chosen. A separate Pause/Resume control is always available.
-- Keyboard logo browsing and reduced-motion mode use a stationary horizontally scrollable strip with no duplicate focus targets. Logo buttons support Left/Right, Home and End.
+- The brand strip scrolls continuously. Hover pauses it and reveals the brand name; moving the pointer away resumes automatically, including after a logo click. A separate Pause/Resume control remains available for an explicit manual pause.
+- Double-click a logo to open its official website in a new tab. On touch screens, a first tap briefly pauses the strip for one second; a second tap on the same logo within 550 ms opens the website. Enter and assistive-technology activation use the native external link. Mouse focus never leaves the strip stuck in a paused state.
+- Keyboard logo browsing and reduced-motion mode use a stationary horizontally scrollable strip with no duplicate focus targets. Logo links support Left/Right, Home and End.
 - Logo source information is stored in assets/brands/sources.json and ASSETS.md.
 - The three “A Closer Look” panels live under Perspective and are static figures with permanent captions. They do not open an image viewer.
 - The header brand and footer home links return to the actual page top and clear the fragment while retaining language parameters.

@@ -604,7 +604,7 @@ details[open] > summary .plus::after { transform: rotate(0); }
 .js-ready .brand-track { animation: brand-drift 100s linear infinite; }
 .brand-group { display: flex; align-items: center; gap: 20px; list-style: none; margin: 0; padding: 0 20px 0 0; flex: none; }
 .brand-group > li { display: block; flex: none; }
-.brand-item { display: flex; align-items: center; justify-content: center; position: relative; width: 176px; height: 92px; padding: 12px 12px 27px; border: 0; background: transparent; color: var(--ink); border-radius: 2px; }
+.brand-item { cursor: pointer; user-select: none; touch-action: manipulation; display: flex; align-items: center; justify-content: center; position: relative; width: 176px; height: 92px; padding: 12px 12px 27px; border: 0; background: transparent; color: var(--ink); border-radius: 2px; }
 .brand-item img { width: 148px; height: 49px; object-fit: contain; filter: grayscale(1); opacity: .8; transition: opacity .2s, filter .2s; }
 .brand-item:hover img, .brand-item:focus-visible img, .brand-item.is-selected img { opacity: 1; filter: none; }
 .brand-item:focus-visible { outline-offset: -3px; }

@@ -351,7 +351,7 @@
       const toggle = strip.querySelector('[data-brand-toggle]');
       if (!marquee || !track || !group || !name || !toggle) return;
 
-      const buttons = [...group.querySelectorAll('button[data-brand]')];
+      const links = [...group.querySelectorAll('a[data-brand]')];
       const clone = group.cloneNode(true);
       clone.removeAttribute('data-brand-group');
       clone.setAttribute('data-brand-clone', '');
@@ -359,14 +359,15 @@
       clone.removeAttribute('id');
       clone.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
       // The duplicate is visual only. Spans still support delegated pointer
-      // interaction without introducing hidden or duplicate focusable buttons.
-      clone.querySelectorAll('button[data-brand]').forEach((button) => {
+      // interaction without introducing hidden or duplicate focusable links.
+      clone.querySelectorAll('a[data-brand]').forEach((link) => {
         const item = document.createElement('span');
-        item.className = button.className;
-        item.dataset.brand = button.dataset.brand;
+        item.className = link.className;
+        item.dataset.brand = link.dataset.brand;
+        item.dataset.brandUrl = link.href;
         item.setAttribute('data-brand-clone-item', '');
-        while (button.firstChild) item.append(button.firstChild);
-        button.replaceWith(item);
+        while (link.firstChild) item.append(link.firstChild);
+        link.replaceWith(item);
       });
       clone.querySelectorAll('a, button, input, select, textarea, [tabindex]').forEach((element) => {
         element.setAttribute('tabindex', '-1');
@@ -380,11 +381,16 @@
       let selectedBrand = '';
       let keyboardInput = false;
       let keyboardBrowsing = false;
+      let pointerType = 'mouse';
+      let touchPaused = false;
+      let touchTimer = 0;
+      let lastTapBrand = '';
+      let lastTapTime = 0;
       const toggleLabel = toggle.querySelector('[data-brand-toggle-label]') || toggle;
 
       const render = () => {
         const activeBrand = hoveredBrand || focusedBrand || selectedBrand;
-        const paused = manualPaused || hovering || Boolean(focusedBrand) || reducedMotion.matches;
+        const paused = manualPaused || hovering || touchPaused || Boolean(focusedBrand) || reducedMotion.matches;
         strip.classList.toggle('is-paused', paused);
         strip.classList.toggle('is-manually-paused', manualPaused);
         strip.classList.toggle('is-reduced-motion', reducedMotion.matches);
@@ -400,7 +406,6 @@
         track.querySelectorAll('[data-brand]').forEach((item) => {
           item.classList.toggle('is-active', item.dataset.brand === activeBrand);
           item.classList.toggle('is-selected', item.dataset.brand === selectedBrand);
-          if (item.tagName === 'BUTTON') item.setAttribute('aria-pressed', String(item.dataset.brand === selectedBrand));
         });
       };
 
@@ -413,13 +418,27 @@
       document.addEventListener('keydown', (event) => {
         if (['Tab', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) keyboardInput = true;
       }, true);
-      document.addEventListener('pointerdown', () => { keyboardInput = false; }, true);
+      document.addEventListener('pointerdown', (event) => {
+        keyboardInput = false;
+        pointerType = event.pointerType || 'mouse';
+        focusedBrand = '';
+        if (!marquee.contains(event.target)) {
+          selectedBrand = '';
+          finishKeyboardBrowsing();
+        }
+        render();
+      }, true);
       marquee.addEventListener('pointerenter', (event) => {
         if (event.pointerType !== 'touch') { hovering = true; render(); }
       });
       marquee.addEventListener('pointerleave', () => {
         hovering = false;
         hoveredBrand = '';
+        if (!keyboardInput) {
+          focusedBrand = '';
+          if (!touchPaused) selectedBrand = '';
+          finishKeyboardBrowsing();
+        }
         render();
       });
       marquee.addEventListener('pointerover', (event) => {
@@ -429,13 +448,13 @@
         render();
       });
       marquee.addEventListener('focusin', (event) => {
-        const button = event.target.closest('button[data-brand]');
-        if (!button) return;
-        focusedBrand = button.dataset.brand;
-        if (keyboardInput) keyboardBrowsing = true;
+        const link = event.target.closest('a[data-brand]');
+        if (!link || !keyboardInput) return;
+        focusedBrand = link.dataset.brand;
+        keyboardBrowsing = true;
         render();
         if (keyboardBrowsing || reducedMotion.matches) {
-          const bounds = button.getBoundingClientRect();
+          const bounds = link.getBoundingClientRect();
           const viewport = marquee.getBoundingClientRect();
           marquee.scrollTo({ left: marquee.scrollLeft + bounds.left - viewport.left - (marquee.clientWidth - bounds.width) / 2, behavior: 'instant' });
         }
@@ -447,25 +466,58 @@
         render();
       });
       marquee.addEventListener('keydown', (event) => {
-        const current = buttons.indexOf(event.target.closest('button[data-brand]'));
+        const current = links.indexOf(event.target.closest('a[data-brand]'));
         if (current < 0) return;
         let next;
-        if (event.key === 'ArrowRight') next = (current + 1) % buttons.length;
-        else if (event.key === 'ArrowLeft') next = (current - 1 + buttons.length) % buttons.length;
+        if (event.key === 'ArrowRight') next = (current + 1) % links.length;
+        else if (event.key === 'ArrowLeft') next = (current - 1 + links.length) % links.length;
         else if (event.key === 'Home') next = 0;
-        else if (event.key === 'End') next = buttons.length - 1;
+        else if (event.key === 'End') next = links.length - 1;
         if (next !== undefined) {
           event.preventDefault();
           keyboardInput = true;
-          buttons[next].focus({ preventScroll: true });
+          links[next].focus({ preventScroll: true });
         }
       });
+      const openBrandWebsite = (item) => {
+        const address = item.getAttribute('href') || item.dataset.brandUrl;
+        if (address?.startsWith('https://')) window.open(address, '_blank', 'noopener,noreferrer');
+      };
       marquee.addEventListener('click', (event) => {
         const item = event.target.closest('[data-brand]');
         if (!item) return;
+        // Keep native Enter / assistive-technology activation and modified links.
+        // Pointer activation opens only on a double click or double tap.
+        if (event.detail === 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
         selectedBrand = item.dataset.brand;
-        manualPaused = true;
+        if ((event.pointerType || pointerType) === 'touch') {
+          const now = performance.now();
+          window.clearTimeout(touchTimer);
+          if (lastTapBrand === selectedBrand && now - lastTapTime < 550) {
+            lastTapBrand = '';
+            touchPaused = false;
+            openBrandWebsite(item);
+          } else {
+            lastTapBrand = selectedBrand;
+            lastTapTime = now;
+            touchPaused = true;
+            touchTimer = window.setTimeout(() => {
+              touchPaused = false;
+              selectedBrand = '';
+              lastTapBrand = '';
+              render();
+            }, 1000);
+          }
+        }
         render();
+      });
+      marquee.addEventListener('dblclick', (event) => {
+        const item = event.target.closest('[data-brand]');
+        if (!item || pointerType === 'touch' || event.button !== 0
+          || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openBrandWebsite(item);
       });
       toggle.addEventListener('click', () => {
         manualPaused = !manualPaused;
