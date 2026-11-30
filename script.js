@@ -2,6 +2,9 @@
 (() => {
   'use strict';
 
+  // Stop browsers restoring a previous footer position on reload or mobile reopen.
+  try { window.history.scrollRestoration = 'manual'; } catch (_) { /* Optional browser support. */ }
+
   const init = () => {
     const root = document.documentElement;
     const languages = new Set(['en', 'tr']);
@@ -43,13 +46,8 @@
     const navigation = document.getElementById('main-nav');
     const desktop = window.matchMedia('(min-width: 960px)');
     const languageButtons = [...document.querySelectorAll('[data-language]')];
-    const dialog = document.getElementById('photo-dialog');
-    const dialogImage = document.getElementById('dialog-image');
-    const dialogCaption = document.getElementById('dialog-caption');
     const copyButton = document.getElementById('copy-email');
     const copyStatus = document.getElementById('copy-status');
-    let activePhoto = null;
-    let returnFocus = null;
     let copyOutcome = '';
     let frameRequested = false;
     let currentSection = null;
@@ -66,16 +64,6 @@
       document.body.classList.toggle('nav-open', expanded);
       menuToggle.setAttribute('aria-expanded', String(expanded));
       updateMenuLabel();
-    };
-
-    const updatePhotoCaption = () => {
-      if (!activePhoto) return;
-      const caption = activePhoto.getAttribute(`data-${language}-caption`)
-        || activePhoto.getAttribute('data-en-caption')
-        || activePhoto.querySelector('img')?.alt
-        || '';
-      if (dialogCaption) dialogCaption.textContent = caption;
-      if (dialogImage) dialogImage.alt = caption;
     };
 
     const setMeta = (selector, content) => {
@@ -109,7 +97,6 @@
       setMeta('meta[property="og:locale"]', copy[language].locale);
       setMeta('meta[property="og:locale:alternate"]', language === 'tr' ? 'en_US' : 'tr_TR');
       updateMenuLabel();
-      updatePhotoCaption();
       if (copyStatus && copyOutcome) copyStatus.textContent = copy[language][copyOutcome];
       if (persist) {
         try {
@@ -150,6 +137,79 @@
       setMenu(false);
     }
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let landingFrame = 0;
+    let landingInterrupted = false;
+
+    const cancelLandingScroll = () => {
+      landingInterrupted = true;
+      window.cancelAnimationFrame(landingFrame);
+      landingFrame = 0;
+    };
+
+    const scrollToLanding = () => {
+      let fragment = '';
+      try { fragment = decodeURIComponent(window.location.hash.slice(1)); } catch (_) { /* Invalid fragment. */ }
+      const target = fragment && fragment !== 'top' ? document.getElementById(fragment) : null;
+      if (target && !target.closest('[hidden]')) {
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+      requestScrollUpdate();
+    };
+
+    const settleLandingScroll = () => {
+      if (landingInterrupted) return;
+      window.cancelAnimationFrame(landingFrame);
+      scrollToLanding();
+      // Native restoration can finish after pageshow; settle across two frames.
+      landingFrame = window.requestAnimationFrame(() => {
+        if (landingInterrupted) return;
+        scrollToLanding();
+        landingFrame = window.requestAnimationFrame(() => {
+          landingFrame = 0;
+          if (!landingInterrupted) scrollToLanding();
+        });
+      });
+    };
+
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach((type) => {
+      window.addEventListener(type, cancelLandingScroll, { capture: true, passive: true });
+    });
+    window.addEventListener('hashchange', () => {
+      cancelLandingScroll();
+      if (!window.location.hash || window.location.hash === '#top') {
+        window.scrollTo({ top: 0, left: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      }
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        landingInterrupted = false;
+        setMenu(false);
+      }
+      settleLandingScroll();
+    });
+    window.addEventListener('load', settleLandingScroll, { once: true });
+
+    document.querySelectorAll('a[data-scroll-top], a[href="#top"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey
+          || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        cancelLandingScroll();
+        setMenu(false);
+        try {
+          const address = new URL(window.location.href);
+          address.hash = '';
+          window.history.replaceState(window.history.state, '', address);
+        } catch (_) { /* Scrolling remains available in restricted previews. */ }
+        // Move keyboard focus home only after this explicit navigation action.
+        document.querySelector('.brand')?.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, left: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      });
+    });
+
     document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
       const tabs = [...tablist.querySelectorAll('[role="tab"][data-panel]')]
         .filter((tab) => document.getElementById(tab.dataset.panel));
@@ -187,33 +247,6 @@
       });
       selectTab(tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabs[0]);
     });
-
-    if (dialog && dialogImage && typeof dialog.showModal === 'function') {
-      document.querySelectorAll('[data-gallery][data-image]').forEach((trigger) => {
-        trigger.addEventListener('click', (event) => {
-          event.preventDefault();
-          activePhoto = trigger;
-          returnFocus = trigger;
-          dialogImage.src = trigger.dataset.image;
-          updatePhotoCaption();
-          if (!dialog.open) dialog.showModal();
-          document.body.classList.add('photo-open');
-        });
-      });
-      dialog.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (event) => {
-        if (event.target !== dialog) return;
-        const bounds = dialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right
-          || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-      });
-      dialog.addEventListener('close', () => {
-        document.body.classList.remove('photo-open');
-        if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
-        activePhoto = null;
-        returnFocus = null;
-      });
-    }
 
     if (copyButton && copyStatus) {
       copyStatus.setAttribute('role', 'status');
@@ -278,6 +311,7 @@
     document.addEventListener('toggle', requestScrollUpdate, true);
     applyLanguage(language);
     root.classList.add('js-ready');
+    settleLandingScroll();
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

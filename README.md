@@ -8,8 +8,8 @@ A bilingual professional portfolio for international account management, trade, 
 
 - **index.html** — accessible page content, English/Turkish copy, metadata and structured data.
 - **styles.css** — responsive visual design, mobile layouts, reduced-motion support and print styling.
-- **script.js** — language preference, mobile navigation, keyboard-accessible expertise tabs, photo dialog, active navigation and email copying.
-- **assets/** — four supplied photographs, the original English CV and the EK favicon.
+- **script.js** — language preference, mobile navigation, keyboard-accessible expertise tabs, reliable page-top navigation, initial scroll positioning, active navigation and email copying.
+- **assets/** — supplied photographs, an edited portrait, a generated denim inspection visual, the original English CV and the EK favicon.
 - **ASSETS.md** — photograph and document provenance.
 - **robots.txt** and **sitemap.xml** — crawler discovery.
 - **.nojekyll** — serves the static site directly through GitHub Pages.
@@ -30,7 +30,7 @@ Job titles and certificate names retain the wording in the supplied English rés
 
 Replace files in assets/ and keep their paths unchanged, or update every matching reference in index.html. The CV is available at assets/ertugrul-kilic-cv.pdf; the same file is linked from the header, profile, career and contact sections.
 
-Photographs are supplied by the portfolio owner and are stored locally with this site. Captions do not identify unverified workplaces, clients or locations. See ASSETS.md.
+Photography is stored locally with this site. The owner supplied the portraits, moodboard and showroom photographs. The denim inspection image is AI-generated conceptual imagery. Captions do not identify unverified workplaces, clients or locations. See ASSETS.md.
 
 ## Content basis
 
@@ -40,7 +40,9 @@ Professional information follows the supplied résumé. The $35M figure refers t
 
 - Mobile menu: toggle, choose a section, or press Escape.
 - Expertise tabs: click a tab or use the arrow keys, Home and End.
-- Photo viewer: click a gallery photograph; close with its button, Escape, or the backdrop.
+- The three “A Closer Look” panels are static figures with permanent captions. They do not open an image viewer.
+- The header brand and footer home links return to the actual page top and clear the fragment while retaining language parameters.
+- New visits, reloads and restored pages with an empty fragment or #top start at the top; valid section links remain usable. Pending initial scroll adjustments stop after user interaction.
 - Earlier experience and additional certifications use native disclosure controls.
 - Main content remains readable without JavaScript.
 - Reduced-motion preferences disable smooth scrolling and decorative transitions.

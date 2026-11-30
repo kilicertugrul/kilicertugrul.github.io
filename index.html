@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/portrait.jpeg">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="script.js?v=2" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,14 +40,14 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main" data-en="Skip to content" data-tr="İçeriğe geç">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Ertuğrul Kılıç home" data-en-aria-label="Ertuğrul Kılıç home" data-tr-aria-label="Ertuğrul Kılıç ana sayfa">
+      <a class="brand" href="#top" data-scroll-top aria-label="Ertuğrul Kılıç home" data-en-aria-label="Ertuğrul Kılıç home" data-tr-aria-label="Ertuğrul Kılıç ana sayfa">
         <span class="brand-monogram" aria-hidden="true">EK<span>.</span></span>
-        <span class="brand-name">Ertuğrul Kılıç<span data-en="INTERNATIONAL BUSINESS" data-tr="ULUSLARARASI İŞ DÜNYASI">INTERNATIONAL BUSINESS</span></span>
+        <span class="brand-name">Ertuğrul Kılıç</span>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-en-aria-label="Main navigation" data-tr-aria-label="Ana menü">
         <a href="#profile" data-section="profile" data-en="Profile" data-tr="Profil">Profile</a>
@@ -232,18 +232,18 @@
           <p class="section-description" data-en="Denim is where commercial precision meets a creative industry. These perspectives are part of the world behind my work." data-tr="Denim, ticari disiplinin yaratıcı bir sektörle buluştuğu alan. Bu kareler, işimin arkasındaki dünyadan farklı bakışlar sunuyor.">Denim is where commercial precision meets a creative industry. These perspectives are part of the world behind my work.</p>
         </div>
         <div class="gallery-grid">
-          <button class="gallery-item gallery-portrait" type="button" data-gallery data-image="assets/full-portrait.jpeg" data-en-caption="Ertuğrul Kılıç · A personal perspective" data-tr-caption="Ertuğrul Kılıç · Kişisel bir perspektif" aria-label="Enlarge portrait of Ertuğrul Kılıç" data-en-aria-label="Enlarge portrait of Ertuğrul Kılıç" data-tr-aria-label="Ertuğrul Kılıç portresini büyüt">
-            <img src="assets/full-portrait.jpeg" width="1184" height="864" alt="Full-length portrait of Ertuğrul Kılıç in denim" data-en-alt="Full-length portrait of Ertuğrul Kılıç in denim" data-tr-alt="Ertuğrul Kılıç’ın denim kıyafetleriyle tam boy portresi" loading="lazy" decoding="async">
-            <span class="gallery-caption"><span data-en="PERSONAL PERSPECTIVE" data-tr="KİŞİSEL PERSPEKTİF">PERSONAL PERSPECTIVE</span><strong data-en="Rooted in denim." data-tr="Denimle iç içe.">Rooted in denim.</strong></span><span class="gallery-expand" aria-hidden="true">+</span>
-          </button>
-          <button class="gallery-item gallery-moodboard" type="button" data-gallery data-image="assets/moodboard.jpeg" data-en-caption="Fashion imagery and creative references" data-tr-caption="Moda görselleri ve yaratıcı referanslar" aria-label="Enlarge fashion moodboard" data-en-aria-label="Enlarge fashion moodboard" data-tr-aria-label="Moda panosunu büyüt">
-            <img src="assets/moodboard.jpeg" width="900" height="1600" alt="A moodboard filled with fashion and portrait photographs" data-en-alt="A moodboard filled with fashion and portrait photographs" data-tr-alt="Moda ve portre fotoğraflarıyla dolu bir ilham panosu" loading="lazy" decoding="async">
-            <span class="gallery-caption"><span data-en="CREATIVE CONTEXT" data-tr="YARATICI DÜNYA">CREATIVE CONTEXT</span><strong data-en="Understanding the vision." data-tr="Vizyonu anlamak.">Understanding the vision.</strong></span><span class="gallery-expand" aria-hidden="true">+</span>
-          </button>
-          <button class="gallery-item gallery-showroom" type="button" data-gallery data-image="assets/showroom.jpeg" data-en-caption="Apparel, presentation and product detail" data-tr-caption="Hazır giyim, sunum ve ürün ayrıntıları" aria-label="Enlarge fashion showroom" data-en-aria-label="Enlarge fashion showroom" data-tr-aria-label="Showroom fotoğrafını büyüt">
-            <img src="assets/showroom.jpeg" width="1152" height="2048" alt="An airy showroom with fashion mannequins" data-en-alt="An airy showroom with fashion mannequins" data-tr-alt="Mankenlerin sergilendiği aydınlık bir showroom" loading="lazy" decoding="async">
-            <span class="gallery-caption"><span data-en="PRODUCT PERSPECTIVE" data-tr="ÜRÜN PERSPEKTİFİ">PRODUCT PERSPECTIVE</span><strong data-en="Attention to detail." data-tr="Ayrıntıya verilen önem.">Attention to detail.</strong></span><span class="gallery-expand" aria-hidden="true">+</span>
-          </button>
+          <figure class="gallery-item gallery-portrait">
+            <img src="assets/full-portrait-clean.webp" width="1184" height="864" alt="Portrait of Ertuğrul Kılıç in denim" data-en-alt="Portrait of Ertuğrul Kılıç in denim" data-tr-alt="Ertuğrul Kılıç’ın denim kıyafetleriyle portresi" loading="lazy" decoding="async">
+            <figcaption class="gallery-caption"><span data-en="PERSONAL PERSPECTIVE" data-tr="KİŞİSEL PERSPEKTİF">PERSONAL PERSPECTIVE</span><strong data-en="Rooted in denim." data-tr="Denimle iç içe.">Rooted in denim.</strong></figcaption>
+          </figure>
+          <figure class="gallery-item gallery-moodboard">
+            <img src="assets/moodboard.jpeg" width="900" height="1600" alt="Close-up of a collage of fashion photographs" data-en-alt="Close-up of a collage of fashion photographs" data-tr-alt="Moda fotoğraflarından oluşan kolajın yakın kadrajı" loading="lazy" decoding="async">
+            <figcaption class="gallery-caption"><span data-en="CREATIVE CONTEXT" data-tr="YARATICI DÜNYA">CREATIVE CONTEXT</span><strong data-en="Understanding the vision." data-tr="Vizyonu anlamak.">Understanding the vision.</strong></figcaption>
+          </figure>
+          <figure class="gallery-item gallery-denim">
+            <img src="assets/denim-inspection.webp" width="960" height="1200" alt="Close-up of hands inspecting the stitching on an indigo denim garment" data-en-alt="Close-up of hands inspecting the stitching on an indigo denim garment" data-tr-alt="İndigo denim bir giysinin dikişlerini inceleyen ellerin yakın çekimi" loading="lazy" decoding="async">
+            <figcaption class="gallery-caption"><span data-en="PRODUCT PERSPECTIVE" data-tr="ÜRÜN PERSPEKTİFİ">PRODUCT PERSPECTIVE</span><strong data-en="Attention to detail." data-tr="Ayrıntıya verilen önem.">Attention to detail.</strong></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -257,8 +257,8 @@
         <div class="credentials-grid">
           <div class="education-block">
             <h3 class="small-heading" data-en="Education" data-tr="Eğitim">Education</h3>
-            <article class="education-item"><span class="education-year">2012 — 2017</span><h4 data-en="Business Management — Aviation" data-tr="İşletme Yönetimi — Havacılık">Business Management — Aviation</h4><p data-en="Bachelor’s Degree · Anadolu University" data-tr="Lisans · Anadolu Üniversitesi">Bachelor’s Degree · Anadolu University</p></article>
-            <article class="education-item"><span class="education-year">2014 — 2020</span><h4 data-en="International Trade" data-tr="Uluslararası Ticaret">International Trade</h4><p data-en="Associate’s Degree · Anadolu University" data-tr="Ön Lisans · Anadolu Üniversitesi">Associate’s Degree · Anadolu University</p></article>
+            <article class="education-item"><span class="education-year">2017</span><h4 data-en="Business Management — Aviation" data-tr="İşletme Yönetimi — Havacılık">Business Management — Aviation</h4><p data-en="Bachelor’s Degree · Anadolu University" data-tr="Lisans · Anadolu Üniversitesi">Bachelor’s Degree · Anadolu University</p></article>
+            <article class="education-item"><span class="education-year">2020</span><h4 data-en="International Trade" data-tr="Uluslararası Ticaret">International Trade</h4><p data-en="Associate’s Degree · Anadolu University" data-tr="Ön Lisans · Anadolu Üniversitesi">Associate’s Degree · Anadolu University</p></article>
             <div class="languages-block"><h3 class="small-heading" data-en="Languages" data-tr="Diller">Languages</h3><dl><div><dt data-en="Turkish" data-tr="Türkçe">Turkish</dt><dd data-en="Native" data-tr="Ana dil">Native</dd></div><div><dt data-en="English" data-tr="İngilizce">English</dt><dd data-en="Advanced · Business proficient" data-tr="İleri · İş İngilizcesi">Advanced · Business proficient</dd></div><div><dt data-en="Spanish" data-tr="İspanyolca">Spanish</dt><dd data-en="Elementary" data-tr="Temel">Elementary</dd></div></dl></div>
           </div>
           <div class="certifications-block">
@@ -303,12 +303,8 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="#top">EK<span>.</span></a><p>© <span data-year>2026</span> Ertuğrul Kılıç<span class="footer-divider"> / </span><span data-en="International Business &amp; Executive Portfolio" data-tr="Uluslararası İş Dünyası &amp; Yönetici Portfolyosu">International Business &amp; Executive Portfolio</span></p><a href="#top" data-en="Back to top" data-tr="Başa dön">Back to top</a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="#top" data-scroll-top>EK<span>.</span></a><p>© <span data-year>2026</span> Ertuğrul Kılıç<span class="footer-divider"> / </span><span data-en="International Business &amp; Executive Portfolio" data-tr="Uluslararası İş Dünyası &amp; Yönetici Portfolyosu">International Business &amp; Executive Portfolio</span></p><a href="#top" data-scroll-top data-en="Back to top" data-tr="Başa dön">Back to top</a></div></footer>
 
-  <dialog id="photo-dialog" aria-labelledby="dialog-caption">
-    <button type="button" class="dialog-close" aria-label="Close photo" data-en-aria-label="Close photo" data-tr-aria-label="Fotoğrafı kapat"><span aria-hidden="true">×</span></button>
-    <figure><img id="dialog-image" src="assets/full-portrait.jpeg" alt=""><figcaption id="dialog-caption"></figcaption></figure>
-  </dialog>
-  <noscript><style>.menu-toggle,.expertise-tabs,.language-switch,#copy-email{display:none!important}.main-nav{position:static!important;display:flex!important;flex-wrap:wrap!important;visibility:visible!important;opacity:1!important;transform:none!important}.expertise-panel[hidden]{display:block!important}.expertise-panel{margin-bottom:1.5rem}.header-inner{flex-wrap:wrap}.gallery-item{cursor:default}</style></noscript>
+  <noscript><style>.menu-toggle,.expertise-tabs,.language-switch,#copy-email{display:none!important}.main-nav{position:static!important;display:flex!important;flex-wrap:wrap!important;visibility:visible!important;opacity:1!important;transform:none!important}.expertise-panel[hidden]{display:block!important}.expertise-panel{margin-bottom:1.5rem}.header-inner{flex-wrap:wrap}</style></noscript>
 </body>
 </html>
