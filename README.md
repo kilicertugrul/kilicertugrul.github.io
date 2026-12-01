@@ -9,7 +9,7 @@ A bilingual professional portfolio for international account management, trade, 
 - **index.html** — accessible page content, English/Turkish copy, metadata and structured data.
 - **styles.css** — responsive visual design, mobile layouts, reduced-motion support and print styling.
 - **script.js** — language preference, mobile navigation, nested accessible profile/expertise tabs, section deep links, an accessible brand marquee, reliable page-top navigation, initial scroll positioning, active navigation and email copying.
-- **assets/** — supplied photographs, an edited portrait, a generated denim inspection visual, 19 official brand logos, the original English CV and the EK favicon.
+- **assets/** — supplied photographs, an edited portrait, a generated denim inspection visual, 25 official brand logos, the original English CV and the EK favicon.
 - **ASSETS.md** — photograph and document provenance.
 - **robots.txt** and **sitemap.xml** — crawler discovery.
 - **.nojekyll** — serves the static site directly through GitHub Pages.
@@ -42,8 +42,9 @@ Professional information follows the supplied résumé and the owner's clarifica
 - The professional workspace has four views: Profile & expertise, Career, Education & skills, and Perspective. Each view uses the same section so the opening page remains compact.
 - Outer horizontal tabs use Left/Right, Home and End. The nested expertise tabs use Up/Down, Home and End.
 - Profile, career, credentials and perspective deep links open their matching panel before scrolling. Selecting an outer tab updates the fragment without moving the viewport.
-- The brand strip scrolls continuously. Hover pauses it and reveals the brand name; moving the pointer away resumes automatically, including after a logo click. A separate Pause/Resume control remains available for an explicit manual pause.
-- Double-click a logo to open its official website in a new tab. On touch screens, a first tap briefly pauses the strip for one second; a second tap on the same logo within 550 ms opens the website. Enter and assistive-technology activation use the native external link. Mouse focus never leaves the strip stuck in a paused state.
+- The brand strip scrolls continuously at twice its original travel speed. The cycle duration adjusts for the number of logos (25 logos: approximately 65.79 seconds, versus the original 19 logos in 100 seconds). Hover pauses it and reveals the brand name; moving the pointer away resumes automatically, including after a logo click. A separate Pause/Resume control remains available for an explicit manual pause.
+- Double-click a logo in the moving strip to open its official website in a new tab. Touch and pen users open links with one tap; the strip holds still between pointer-down and activation. All activations use native links, including the visual duplicate, without a JavaScript popup or double-tap requirement. Enter and assistive-technology activation remain native. Mouse focus never leaves the strip stuck in a paused state.
+- View all brands expands a native disclosure below the strip with all 25 logos and names. The responsive grid uses standard single-click / single-tap links and remains usable without JavaScript. Collapsing it restores the compact layout.
 - Keyboard logo browsing and reduced-motion mode use a stationary horizontally scrollable strip with no duplicate focus targets. Logo links support Left/Right, Home and End.
 - Logo source information is stored in assets/brands/sources.json and ASSETS.md.
 - The three “A Closer Look” panels live under Perspective and are static figures with permanent captions. They do not open an image viewer.

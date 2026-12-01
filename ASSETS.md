@@ -21,9 +21,9 @@ The portfolio owner supplied the original portraits, fashion photographs and ré
 
 ## Brand logos
 
-The portfolio owner supplied the list of 19 brands whose collections they helped produce across current and previous roles. The marks identify that production experience; individual brands are not assigned to an employer beyond the résumé’s documented role descriptions.
+The portfolio owner supplied the list of 25 brands whose collections they helped produce across current and previous roles. The marks identify that production experience; individual brands are not assigned to an employer beyond the résumé’s documented role descriptions.
 
-These are genuine brand assets from official websites, CDN resources, corporate press libraries or the brand’s official operator. They are hosted locally. SVG shapes are preserved, scripts and external references are excluded, and dimensions or monochrome presentation are normalized for the strip. PAIGE’s official BIMI mark was converted from white on a black field to black on transparent; its letter outlines are unchanged.
+These are genuine brand assets from official websites, CDN resources, corporate press libraries or the brand’s official operator or authorized distributor. They are hosted locally. SVG shapes are preserved, scripts and external references are excluded, and dimensions or monochrome presentation are normalized for the strip. PAIGE’s official BIMI mark was converted from white on a black field to black on transparent; its letter outlines are unchanged.
 
 | Brand | Local asset | Official source |
 | --- | --- | --- |
@@ -46,5 +46,13 @@ These are genuine brand assets from official websites, CDN resources, corporate 
 | Lacoste | `assets/brands/lacoste.svg` | https://www.lacoste.com.tr/ |
 | camel active | `assets/brands/camel-active.svg` | https://bueltel.com/en/brands/camel-active |
 | ARMEDANGELS | `assets/brands/armedangels.svg` | https://www.armedangels.com/ |
+| Versace | `assets/brands/versace.svg` | https://www.versace.com/tr/en/ |
+| Just Cavalli | `assets/brands/just-cavalli.png` | https://justcavalliwatches.com/ |
+| Max Mara | `assets/brands/max-mara.svg` | https://www.maxmara.com/.resources/maxmara-magnolia-module/themes/maxmara-theme/202611231313-047/dist/images/logo-black.svg |
+| Peuterey | `assets/brands/peuterey.svg` | https://www.peuterey.com/tr/ |
+| C.P. Company | `assets/brands/cp-company.svg` | https://www.cpcompany.com/en-us/ |
+| Armani | `assets/brands/armani.svg` | https://www.armani.com/en/ |
+
+Just Cavalli’s authentic wordmark comes from its authorized watch distributor; the portfolio link opens the fashion brand’s official Just Cavalli page on robertocavalli.com. Armani uses the general ARMANI wordmark from the main official website.
 
 Exact original asset URLs and source notes are stored in `assets/brands/sources.json`. Logos remain the property of their respective owners.

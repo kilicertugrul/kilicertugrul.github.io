@@ -202,5 +202,81 @@
     "bytes": 2840,
     "notes": "Official header logo; SVG sanitized for standalone rendering, shapes unchanged.",
     "websiteURL": "https://www.armedangels.com/"
+  },
+  {
+    "brand": "Versace",
+    "filename": "versace.svg",
+    "websiteURL": "https://www.versace.com/tr/en/",
+    "sourceURL": "https://www.versace.com/tr/en/",
+    "originalURL": "https://www.versace.com/tr/en/",
+    "authentic": true,
+    "bytes": 1709,
+    "notes": "Authentic SVG from the official brand website. Original vector paths and dark fill preserved; standalone dimensions normalized to its viewBox.",
+    "viewBox": "0 0 600 101.9"
+  },
+  {
+    "brand": "Just Cavalli",
+    "filename": "just-cavalli.png",
+    "websiteURL": "https://www.robertocavalli.com/en-tr/explore-just-cavalli",
+    "sourceURL": "https://justcavalliwatches.com/",
+    "originalURL": "https://justcavalliwatches.com/cdn/shop/files/logo_just_cavalli_web.png?v=1764761466&width=310",
+    "authentic": true,
+    "bytes": 9307,
+    "notes": "Authentic Just Cavalli wordmark from the official Just Cavalli Watches store, operated by the authorized distributor Aion Time S.r.l. No watches-specific caption appears in this asset. Downloaded PNG copied byte-for-byte without editing.",
+    "dimensions": [
+      310,
+      96
+    ],
+    "authorityURL": "https://justcavalliwatches.com/policies/legal-notice"
+  },
+  {
+    "brand": "Max Mara",
+    "filename": "max-mara.svg",
+    "websiteURL": "https://www.maxmara.com/",
+    "sourceURL": "https://www.maxmara.com/.resources/maxmara-magnolia-module/themes/maxmara-theme/202611231313-047/dist/images/logo-black.svg",
+    "originalURL": "https://www.maxmara.com/.resources/maxmara-magnolia-module/themes/maxmara-theme/202611231313-047/dist/images/logo-black.svg",
+    "authentic": true,
+    "bytes": 10729,
+    "notes": "Authentic SVG from the official brand website. Original vector paths and dark fill preserved; standalone dimensions normalized to its viewBox.",
+    "viewBox": "0 0 198 40"
+  },
+  {
+    "brand": "Peuterey",
+    "filename": "peuterey.svg",
+    "sourceURL": "https://www.peuterey.com/tr/",
+    "originalURL": "https://www.peuterey.com/on/demandware.static/Sites-peuterey-row-Site/-/en_TR/v1796106686050/images/sprite.svg#logo",
+    "authentic": true,
+    "format": "SVG",
+    "viewBox": "0 0 99 40",
+    "bytes": 3058,
+    "sha256": "5e048b5e963da47953a6c78cbf90beeee498ecc04da929c395b06c4a945acc4b",
+    "notes": "Exact official header logo from sprite; original vector geometry and clipping retained. Brand red and currentColor rendered in black for monochrome presentation.",
+    "websiteURL": "https://www.peuterey.com/tr/"
+  },
+  {
+    "brand": "C.P. Company",
+    "filename": "cp-company.svg",
+    "sourceURL": "https://www.cpcompany.com/en-us/",
+    "originalURL": "https://www.cpcompany.com/on/demandware.static/Sites-CP-USCA-Site/-/en_US/v1796068682459/svg/sprite.svg#Logo",
+    "authentic": true,
+    "format": "SVG",
+    "viewBox": "0 25 120 70",
+    "bytes": 3148,
+    "sha256": "98e80ab15da8965de276f76dcfe23d07000395a22b6dd8bc7a0bfdbba9d46a06",
+    "notes": "Exact official header logo from sprite. Canvas cropped from 0 0 120 120 to 0 25 120 70 to remove blank upper/lower margins; vector geometry unchanged. currentColor rendered in black.",
+    "websiteURL": "https://www.cpcompany.com/en-us/"
+  },
+  {
+    "brand": "Armani",
+    "filename": "armani.svg",
+    "sourceURL": "https://www.armani.com/en/",
+    "originalURL": "https://www.armani.com/en/",
+    "authentic": true,
+    "format": "SVG",
+    "viewBox": "0 0 101 24",
+    "bytes": 1086,
+    "sha256": "e1f241442bc2bba7daf676aab00af51bbf1f2c1b4082b4c95dae3f9c8544faca",
+    "notes": "Generic ARMANI wordmark extracted from the official homepage header, linking to /en/; no sub-brand used. Original vector geometry retained; currentColor rendered in black. Invalid source fill attribute normalized to none.",
+    "websiteURL": "https://www.armani.com/en/"
   }
 ]

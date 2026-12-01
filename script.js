@@ -20,6 +20,8 @@
         resumeBrands: 'Resume',
         pauseBrandsLabel: 'Pause brand logos',
         resumeBrandsLabel: 'Resume brand logos',
+        showAllBrands: 'View all brands',
+        hideBrands: 'Show fewer brands',
         locale: 'en_US'
       },
       tr: {
@@ -33,6 +35,8 @@
         resumeBrands: 'Devam et',
         pauseBrandsLabel: 'Marka şeridini duraklat',
         resumeBrandsLabel: 'Marka şeridini devam ettir',
+        showAllBrands: 'Tüm markaları gör',
+        hideBrands: 'Markaları gizle',
         locale: 'tr_TR'
       }
     };
@@ -349,26 +353,22 @@
       const group = strip.querySelector('[data-brand-group]');
       const name = strip.querySelector('[data-brand-name]');
       const toggle = strip.querySelector('[data-brand-toggle]');
+      const directory = strip.querySelector('[data-brand-directory]');
+      const directoryLabel = strip.querySelector('[data-brand-directory-label]');
       if (!marquee || !track || !group || !name || !toggle) return;
 
       const links = [...group.querySelectorAll('a[data-brand]')];
+      // The original 19-logo strip took 100 seconds per cycle. Account for
+      // the longer group so its visible travel speed is exactly twice as fast.
+      track.style.setProperty('--brand-duration', `${100 * links.length / (19 * 2)}s`);
       const clone = group.cloneNode(true);
       clone.removeAttribute('data-brand-group');
       clone.setAttribute('data-brand-clone', '');
       clone.setAttribute('aria-hidden', 'true');
       clone.removeAttribute('id');
       clone.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
-      // The duplicate is visual only. Spans still support delegated pointer
-      // interaction without introducing hidden or duplicate focusable links.
-      clone.querySelectorAll('a[data-brand]').forEach((link) => {
-        const item = document.createElement('span');
-        item.className = link.className;
-        item.dataset.brand = link.dataset.brand;
-        item.dataset.brandUrl = link.href;
-        item.setAttribute('data-brand-clone-item', '');
-        while (link.firstChild) item.append(link.firstChild);
-        link.replaceWith(item);
-      });
+      // Keep real links in the visual copy so touch navigation remains native.
+      // Hide the duplicate from assistive technology and keyboard tab order.
       clone.querySelectorAll('a, button, input, select, textarea, [tabindex]').forEach((element) => {
         element.setAttribute('tabindex', '-1');
       });
@@ -384,8 +384,7 @@
       let pointerType = 'mouse';
       let touchPaused = false;
       let touchTimer = 0;
-      let lastTapBrand = '';
-      let lastTapTime = 0;
+      const coarsePointer = window.matchMedia('(hover: none) and (pointer: coarse)');
       const toggleLabel = toggle.querySelector('[data-brand-toggle-label]') || toggle;
 
       const render = () => {
@@ -401,6 +400,7 @@
         toggle.setAttribute('aria-pressed', String(manualPaused));
         toggle.setAttribute('aria-label', copy[language][manualPaused ? 'resumeBrandsLabel' : 'pauseBrandsLabel']);
         toggleLabel.textContent = copy[language][manualPaused ? 'resumeBrands' : 'pauseBrands'];
+        if (directoryLabel) directoryLabel.textContent = copy[language][directory?.open ? 'hideBrands' : 'showAllBrands'];
         const status = activeBrand || name.getAttribute(`data-${language}`) || '';
         if (name.textContent !== status) name.textContent = status;
         track.querySelectorAll('[data-brand]').forEach((item) => {
@@ -413,6 +413,12 @@
         if (!keyboardBrowsing) return;
         keyboardBrowsing = false;
         if (!reducedMotion.matches) marquee.scrollTo({ left: 0, behavior: 'instant' });
+      };
+
+      const releaseTouch = () => {
+        window.clearTimeout(touchTimer);
+        touchPaused = false;
+        render();
       };
 
       document.addEventListener('keydown', (event) => {
@@ -429,7 +435,7 @@
         render();
       }, true);
       marquee.addEventListener('pointerenter', (event) => {
-        if (event.pointerType !== 'touch') { hovering = true; render(); }
+        if (event.pointerType === 'mouse') { hovering = true; render(); }
       });
       marquee.addEventListener('pointerleave', () => {
         hovering = false;
@@ -442,11 +448,27 @@
         render();
       });
       marquee.addEventListener('pointerover', (event) => {
-        if (event.pointerType === 'touch') return;
+        if (event.pointerType !== 'mouse') return;
         const item = event.target.closest('[data-brand]');
         hoveredBrand = item?.dataset.brand || '';
         render();
       });
+      marquee.addEventListener('pointerdown', (event) => {
+        if (!['touch', 'pen'].includes(event.pointerType)) return;
+        window.clearTimeout(touchTimer);
+        touchPaused = true;
+        // Hold the link still between contact and the browser's native click.
+        touchTimer = window.setTimeout(releaseTouch, 2000);
+        render();
+      }, { passive: true });
+      marquee.addEventListener('pointerup', (event) => {
+        if (!['touch', 'pen'].includes(event.pointerType)) return;
+        window.clearTimeout(touchTimer);
+        // The click normally releases the strip; this also covers a gesture
+        // that ends without a click, without moving the target before activation.
+        touchTimer = window.setTimeout(releaseTouch, 350);
+      }, { passive: true });
+      marquee.addEventListener('pointercancel', releaseTouch, { passive: true });
       marquee.addEventListener('focusin', (event) => {
         const link = event.target.closest('a[data-brand]');
         if (!link || !keyboardInput) return;
@@ -479,45 +501,24 @@
           links[next].focus({ preventScroll: true });
         }
       });
-      const openBrandWebsite = (item) => {
-        const address = item.getAttribute('href') || item.dataset.brandUrl;
-        if (address?.startsWith('https://')) window.open(address, '_blank', 'noopener,noreferrer');
-      };
       marquee.addEventListener('click', (event) => {
-        const item = event.target.closest('[data-brand]');
+        const item = event.target.closest('a[data-brand]');
         if (!item) return;
-        // Keep native Enter / assistive-technology activation and modified links.
-        // Pointer activation opens only on a double click or double tap.
-        if (event.detail === 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        selectedBrand = item.dataset.brand;
-        if ((event.pointerType || pointerType) === 'touch') {
-          const now = performance.now();
-          window.clearTimeout(touchTimer);
-          if (lastTapBrand === selectedBrand && now - lastTapTime < 550) {
-            lastTapBrand = '';
-            touchPaused = false;
-            openBrandWebsite(item);
-          } else {
-            lastTapBrand = selectedBrand;
-            lastTapTime = now;
-            touchPaused = true;
-            touchTimer = window.setTimeout(() => {
-              touchPaused = false;
-              selectedBrand = '';
-              lastTapBrand = '';
-              render();
-            }, 1000);
-          }
-        }
-        render();
-      });
-      marquee.addEventListener('dblclick', (event) => {
-        const item = event.target.closest('[data-brand]');
-        if (!item || pointerType === 'touch' || event.button !== 0
+        const inputType = event.pointerType || pointerType;
+        const touchActivation = ['touch', 'pen'].includes(inputType)
+          || (!event.pointerType && coarsePointer.matches);
+        releaseTouch();
+        // Touch, pen, keyboard, modified clicks and the second mouse click all
+        // use the link's native navigation. No popup API or double tap is needed.
+        if (touchActivation || event.detail === 0 || event.detail === 2 || event.button !== 0
           || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        openBrandWebsite(item);
+        selectedBrand = item.dataset.brand;
+        render();
+      });
+      directory?.addEventListener('toggle', () => {
+        render();
+        requestScrollUpdate();
       });
       toggle.addEventListener('click', () => {
         manualPaused = !manualPaused;
