@@ -36,6 +36,15 @@ Photography is stored locally with this site. The owner supplied the portraits, 
 
 Professional information follows the supplied résumé and the owner's clarification that the $35M annual production portfolio, 1M+ annual units and 15 merchandisers describe the brands and teams currently under his management. The 15-person team spans two client groups. The metrics labels and shared note make the current scope explicit in English and Turkish; U.S. and European market experience is separately identified as career-wide experience. Historic brand experience is attributed to the DENIMVILLAGE role.
 
+## Search visibility and SEO
+
+- The homepage has an English search title and description oriented to Türkiye garment production, apparel sourcing coordination, fabric and trim requirements, supply chains and strategic account management. JavaScript updates these labels for the Turkish interface; the initial HTML defaults to English.
+- The existing portfolio design, CSS, photography, menu, CV and all 25 logo links are unchanged. Only two relevant, human-readable profile/expertise paragraphs have been clarified in both languages. This is a personal professional portfolio, not a declared factory, fabric manufacturer or trims supplier.
+- JSON-LD uses `WebSite`, `ProfilePage` and `Person` with real professional specialties, geographic context and existing public LinkedIn/GitHub identities. Do not add fake company, review, product, local-business or job-posting schema.
+- `robots.txt` permits crawling and points to `sitemap.xml`. Update the sitemap's `lastmod` only after meaningful content or structured-data changes, not simply to simulate freshness.
+- Google's `meta keywords` tag does not influence indexing or ranking. Avoid invisible keyword text, doorway pages and keyword stuffing; create genuine new content only where it can be helpful to readers.
+- Google indexing and ranking are not guaranteed. To measure progress, verify this URL-prefix property in Google Search Console, submit `https://kilicertugrul.github.io/sitemap.xml`, request inspection of the canonical homepage and monitor Search Performance by query and country. Search Console requires account-owner verification; no search console account or verification token is stored here.
+
 ## Interaction and accessibility
 
 - Mobile menu: toggle, choose a section, or press Escape.

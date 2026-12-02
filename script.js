@@ -10,8 +10,8 @@
     const languages = new Set(['en', 'tr']);
     const copy = {
       en: {
-        title: 'Ertuğrul Kılıç — International Business & Executive Portfolio',
-        description: 'Ertuğrul Kılıç — Senior Key Account Manager in international trade, B2B sales, denim and apparel supply chains. Based in Istanbul, working across U.S. and European markets.',
+        title: "Ertuğrul Kılıç | Garment Production, Sourcing & Key Accounts",
+        description: "Istanbul-based international business and key account manager with experience in garment and denim production, apparel sourcing coordination, fabric and trim requirements, and supply chain operations in Türkiye.",
         openMenu: 'Open navigation',
         closeMenu: 'Close navigation',
         copied: 'Email address copied.',
@@ -25,8 +25,8 @@
         locale: 'en_US'
       },
       tr: {
-        title: 'Ertuğrul Kılıç — Uluslararası İş ve Yönetici Portfolyosu',
-        description: 'Ertuğrul Kılıç — Uluslararası ticaret, B2B satış, denim ve hazır giyim tedarik zincirlerinde stratejik müşteri yönetimi. İstanbul merkezli; ABD ve Avrupa pazarlarında deneyimli.',
+        title: "Ertuğrul Kılıç | Hazır Giyim Üretimi ve Kilit Müşteri Yönetimi",
+        description: "İstanbul merkezli uluslararası iş ve kilit müşteri yöneticisi. Türkiye'de denim ve hazır giyim üretimi, kumaş ve aksesuar tedarik koordinasyonu ile tedarik zinciri deneyimi.",
         openMenu: 'Gezinme menüsünü aç',
         closeMenu: 'Gezinme menüsünü kapat',
         copied: 'E-posta adresi kopyalandı.',
