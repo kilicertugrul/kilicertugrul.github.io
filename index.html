@@ -141,6 +141,14 @@
 .sewn .thread{fill:none;stroke:#ffda96;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3.1 2.7;filter:drop-shadow(0 1px 1px #050f1e)}
 .sewn:focus-visible{outline:3px solid #a2521e;outline-offset:5px}
 @media(prefers-reduced-motion:no-preference){#contact .sewn:hover{transform:translateY(-3px)}}
+@media(max-width:760px){
+ #contact .sewn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;margin-top:22px}
+ #contact .sewn:active{filter:brightness(1.2)}
+ #contact .sewn:after{inset:5px}
+ .sewn .thread{stroke-width:2.65;filter:none}
+ #contact #copy-email{min-width:44px;min-height:44px}
+ .hero .hero-grid{padding-block:32px}
+}
 </style>
 </head>
 <body id="top">
@@ -450,19 +458,23 @@ function sew(animate){
    paths.push({p,len,x,start:total});
    total+=len;
   }
-  x+=23;
+  x+=22;
  }
- const offset=(420-x+5)/2;
+ const offset=(420-x+4)/2;
  group.setAttribute('transform','translate('+offset+' 0)');
  link.querySelector('text').style.display='none';
  foot.setAttribute('visibility','hidden');
  if(!animate||calm.matches)return;
  const start=performance.now();
+ let last=-1;
+ for(const {p} of paths)p.style.visibility='hidden';
  function draw(now){
   const end=Math.min(total,total*(now-start)/2450);
   for(const {p,len,x,start:s} of paths){
+   if(s>end)break;
+   if(s+len<=last)continue;
    const d=end-s;
-   p.style.visibility=d<0?'hidden':'visible';
+   if(last<s)p.style.visibility='visible';
    if(d>=0&&d<len){
     const point=p.getPointAtLength(d);
     const n=Math.floor(d/5.8);
@@ -471,6 +483,7 @@ function sew(animate){
     foot.setAttribute('transform','translate('+(offset+x+point.x)+' '+(35+point.y-3*Math.abs(Math.sin(now/29)))+')');
    }else p.style.strokeDasharray='';
   }
+  last=end;
   if(end<total)frame=requestAnimationFrame(draw);
   else foot.setAttribute('visibility','hidden');
  }
@@ -478,10 +491,23 @@ function sew(animate){
 }
 sew(false);
 new MutationObserver(()=>sew(seen)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-calm.addEventListener('change',()=>sew(false));
-new IntersectionObserver(([entry],observer)=>{
- if(entry.isIntersecting){seen=true;sew(true);observer.disconnect()}
-},{threshold:.65}).observe(link);
+const reset=()=>sew(false);
+if(calm.addEventListener)calm.addEventListener('change',reset);
+else calm.addListener(reset);
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(entry.intersectionRatio>=.85&&!seen){
+    seen=true;
+    sew(true);
+   }else if(!entry.isIntersecting&&seen){
+    seen=false;
+    sew(false);
+   }
+  }
+ },{threshold:[0,.85],rootMargin:'-72px 0px 0px'});
+ observer.observe(link);
+}
 link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&seen&&foot.getAttribute('visibility')==='hidden')sew(true)});
 })();
 </script>
