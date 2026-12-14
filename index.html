@@ -119,6 +119,29 @@
     ]
   }
   </script>
+<style>
+:root{--paper:#faf8f3;--navy:#0b2036;--line:#dddcd5;--light:#f5f3ed;--denim:#f2bb7e;--twill:repeating-linear-gradient(123deg,#fcffff0c 0 1px,#00132317 1px 2px,transparent 2px 4px),repeating-linear-gradient(87deg,#fff1 0 .5px,transparent .5px 3px)}
+.hero{position:relative;background:linear-gradient(90deg,#07182ad9,#0b284475),var(--twill),radial-gradient(ellipse at 75% 45%,#406486,#132e49 70%)}
+.hero:after,.sewn:after{content:"";position:absolute;inset:auto 0 8px;border-block:1px dashed #dea56999;height:6px;pointer-events:none}
+.hero .hero-grid{padding-block:clamp(42px,5vw,84px)}
+.hero .hero-content>.eyebrow,.hero .hero-statement em{color:#f5c797}
+.hero .button-white{background:#faf3e6}
+.hero .button-white:hover{background:#efbc87;color:#102436}
+.hero .hero-portrait{box-shadow:0 18px 44px #04132366;border-radius:2px}
+.hero .hero-visual{position:relative;isolation:isolate}
+.hero-visual:before{content:"";position:absolute;inset:46px -11px -11px 12px;border:1px dashed #efba80ab;z-index:-1}
+.hero .availability-dot{background:#ecb477;box-shadow:0 0 0 4px #ecb47722}
+.metrics,#contact{background:#f6f3eb}
+.site-header{background:#fffefaed;backdrop-filter:blur(15px)}
+.scroll-progress{background:#bd7843}
+@media(min-width:1000px){.hero #hero-title{font-size:clamp(94px,8.6vw,143px);line-height:.89;letter-spacing:-.055em}.hero .hero-portrait{max-height:620px;aspect-ratio:.84}.contact-section#contact{padding-block:96px}}
+#contact .sewn{display:block;position:relative;width:min(100%,460px);margin-top:28px;background:var(--twill),linear-gradient(110deg,#102944,#254c72 58%,#102944);box-shadow:0 6px 14px #10294426,inset 0 0 0 2px #0c203585;border-radius:3px;transition:transform .25s}
+.sewn:after{inset:7px;height:auto;border:1px dashed #edbd84}
+.sewn svg{display:block;width:100%;height:auto}
+.sewn .thread{fill:none;stroke:#ffda96;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3.1 2.7;filter:drop-shadow(0 1px 1px #050f1e)}
+.sewn:focus-visible{outline:3px solid #a2521e;outline-offset:5px}
+@media(prefers-reduced-motion:no-preference){#contact .sewn:hover{transform:translateY(-3px)}}
+</style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main" data-en="Skip to content" data-tr="İçeriğe geç">Skip to content</a>
@@ -371,7 +394,14 @@
 </section></div></div></div></section><section class="section contact-section" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <div class="contact-main">
-          <div><p class="eyebrow" data-en="THE NEXT CONVERSATION" data-tr="YENİ BİR GÖRÜŞME">THE NEXT CONVERSATION</p><h2 id="contact-title"><span data-en="Good things start" data-tr="İyi şeyler">Good things start</span><em data-en="with a conversation." data-tr="bir görüşmeyle başlar.">with a conversation.</em></h2><p data-en="Let’s talk about opportunities in strategic account management, international trade and supply chain leadership." data-tr="Stratejik müşteri yönetimi, uluslararası ticaret ve tedarik zinciri liderliği fırsatlarını konuşalım.">Let’s talk about opportunities in strategic account management, international trade and supply chain leadership.</p><a class="button button-navy" href="mailto:kilic4@yahoo.com" data-en="Start a conversation" data-tr="İletişime geç">Start a conversation</a></div>
+          <div><p class="eyebrow" data-en="THE NEXT CONVERSATION" data-tr="YENİ BİR GÖRÜŞME">THE NEXT CONVERSATION</p><h2 id="contact-title"><span data-en="Good things start" data-tr="İyi şeyler">Good things start</span><em data-en="with a conversation." data-tr="bir görüşmeyle başlar.">with a conversation.</em></h2><p data-en="Let’s talk about opportunities in strategic account management, international trade and supply chain leadership." data-tr="Stratejik müşteri yönetimi, uluslararası ticaret ve tedarik zinciri liderliği fırsatlarını konuşalım.">Let’s talk about opportunities in strategic account management, international trade and supply chain leadership.</p><a class="sewn" href="mailto:kilic4@yahoo.com" aria-label="Send me an email" data-en-aria-label="Send me an email" data-tr-aria-label="E-posta gönder">
+<svg viewBox="0 0 420 90" aria-hidden="true">
+<defs><linearGradient id="steel"><stop stop-color="#606b76"/><stop offset=".42" stop-color="white"/><stop offset="1" stop-color="#657786"/></linearGradient></defs>
+<text x="210" y="53" fill="white" font-size="22" text-anchor="middle" data-en="Send me an email" data-tr="E-posta gönder">Send me an email</text>
+<g class="thread"></g>
+<g class="needle" visibility="hidden"><path fill="url(#steel)" d="M-6 -90H6V-19H2L0 1 -2 -19H-6Z"/><path stroke="#ffc473" fill="none" d="M-8 -90 Q-10 -18 0 -3"/><path stroke="url(#steel)" stroke-width="4" fill="none" d="M9 -90V-9Q9 1 6 1H-6L-9 -2"/></g>
+</svg></a>
+</div>
           <div class="contact-details">
             <div class="contact-row"><span data-en="EMAIL" data-tr="E-POSTA">EMAIL</span><a href="mailto:kilic4@yahoo.com">kilic4@yahoo.com</a><button type="button" id="copy-email" aria-label="Copy email address" data-en-aria-label="Copy email address" data-tr-aria-label="E-posta adresini kopyala"><svg viewbox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div>
             <div class="contact-row"><span>LINKEDIN</span><a href="https://www.linkedin.com/in/ertugrulkilic4/" target="_blank" rel="noopener noreferrer">in/ertugrulkilic4</a></div>
@@ -387,5 +417,74 @@
   <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="#top" data-scroll-top>EK<span>.</span></a><p>© <span data-year>2026</span> Ertuğrul Kılıç<span class="footer-divider"> / </span><span data-en="International Business &amp; Executive Portfolio" data-tr="Uluslararası İş Dünyası &amp; Yönetici Portfolyosu">International Business &amp; Executive Portfolio</span></p><a href="#top" data-scroll-top data-en="Back to top" data-tr="Başa dön">Back to top</a></div></footer>
 
   <noscript><style>.menu-toggle,.expertise-tabs,.language-switch,#copy-email{display:none!important}.main-nav{position:static!important;display:flex!important;flex-wrap:wrap!important;visibility:visible!important;opacity:1!important;transform:none!important}.expertise-panel[hidden]{display:block!important}.expertise-panel{margin-bottom:1.5rem}.header-inner{flex-wrap:wrap}.profile-tabs,.brand-toggle,.brand-hint{display:none!important}.profile-panel[hidden]{display:block!important}.profile-panel{margin-bottom:2rem}.brand-marquee{overflow-x:auto!important}.brand-track{animation:none!important;transform:none!important}</style></noscript>
+<script>
+(()=>{
+const link=document.querySelector('.sewn'), group=link.querySelector('.thread'), foot=link.querySelector('.needle');
+const letters={
+ S:'M14 3C8 -3 0 0 1 6S15 11 14 17S5 25 0 20',
+ E:'M14 0H0V23H14 M0 11H11',N:'M0 23V0L14 23V0',
+ D:'M0 23V0H4Q15 0 15 11.5T4 23Z',M:'M0 23V0L7 14L14 0V23',
+ A:'M0 23L7 0L14 23 M3 15H11',I:'M7 0V23',L:'M0 0V23H14',
+ P:'M0 23V0H8C17 0 17 12 8 12H0',O:'M7 0C-3 0 -3 23 7 23S17 0 7 0Z',
+ T:'M0 0H14 M7 0V23',G:'M14 4C10 -4 0 -1 0 12S11 25 14 20V13H8',
+ R:'M0 23V0H8C17 0 17 12 8 12H0 M7 12L15 23','-':'M2 11H12',
+ '↗':'M0 20L18 2 M2 2H18V18'
+};
+letters.Ö='M3 -5h.5 M11 -5h.5 '+letters.O;
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let frame,seen=false;
+function sew(animate){
+ cancelAnimationFrame(frame);
+ const label=document.documentElement.lang.startsWith('tr')?'E-POSTA GÖNDER':'SEND ME AN EMAIL';
+ let x=0,total=0;
+ group.replaceChildren();
+ const paths=[];
+ for(const char of label+'  ↗'){
+  if(char===' '){x+=13;continue}
+  for(const part of letters[char].split(' M')){
+   const p=document.createElementNS(group.namespaceURI,'path');
+   p.setAttribute('d',part.startsWith('M')?part:'M'+part);
+   p.setAttribute('transform','translate('+x+' 35)');
+   group.append(p);
+   const len=p.getTotalLength();
+   paths.push({p,len,x,start:total});
+   total+=len;
+  }
+  x+=23;
+ }
+ const offset=(420-x+5)/2;
+ group.setAttribute('transform','translate('+offset+' 0)');
+ link.querySelector('text').style.display='none';
+ foot.setAttribute('visibility','hidden');
+ if(!animate||calm.matches)return;
+ const start=performance.now();
+ function draw(now){
+  const end=Math.min(total,total*(now-start)/2450);
+  for(const {p,len,x,start:s} of paths){
+   const d=end-s;
+   p.style.visibility=d<0?'hidden':'visible';
+   if(d>=0&&d<len){
+    const point=p.getPointAtLength(d);
+    const n=Math.floor(d/5.8);
+    p.style.strokeDasharray='3.1 2.7 '.repeat(n)+Math.min(3.1,d-n*5.8)+' 200';
+    foot.setAttribute('visibility','visible');
+    foot.setAttribute('transform','translate('+(offset+x+point.x)+' '+(35+point.y-3*Math.abs(Math.sin(now/29)))+')');
+   }else p.style.strokeDasharray='';
+  }
+  if(end<total)frame=requestAnimationFrame(draw);
+  else foot.setAttribute('visibility','hidden');
+ }
+ draw(start);
+}
+sew(false);
+new MutationObserver(()=>sew(seen)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+calm.addEventListener('change',()=>sew(false));
+new IntersectionObserver(([entry],observer)=>{
+ if(entry.isIntersecting){seen=true;sew(true);observer.disconnect()}
+},{threshold:.65}).observe(link);
+link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&seen&&foot.getAttribute('visibility')==='hidden')sew(true)});
+})();
+</script>
 </body>
 </html>
+
